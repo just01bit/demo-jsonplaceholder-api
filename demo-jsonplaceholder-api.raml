@@ -1,0 +1,328 @@
+#%RAML 1.0
+title: Demo JSONPlaceholder API
+description: |
+  A demo API that mimics the JSONPlaceholder service, providing endpoints for posts and users data.
+  This API demonstrates RESTful principles with sample data from jsonplaceholder.typicode.com
+version: v1
+baseUri: https://demo-jsonplaceholder-api.herokuapp.com/api/{version}
+mediaType: application/json
+
+types:
+  Post:
+    type: object
+    properties:
+      id:
+        type: integer
+        description: Unique identifier for the post
+        example: 1
+      userId:
+        type: integer
+        description: ID of the user who created the post
+        example: 1
+      title:
+        type: string
+        description: Title of the post
+        example: "sunt aut facere repellat provident occaecati excepturi optio reprehenderit"
+      body:
+        type: string
+        description: Content body of the post
+        example: "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+
+  User:
+    type: object
+    properties:
+      id:
+        type: integer
+        description: Unique identifier for the user
+        example: 1
+      name:
+        type: string
+        description: Full name of the user
+        example: "Leanne Graham"
+      username:
+        type: string
+        description: Username of the user
+        example: "Bret"
+      email:
+        type: string
+        description: Email address of the user
+        example: "Sincere@april.biz"
+      address:
+        type: object
+        properties:
+          street:
+            type: string
+            example: "Kulas Light"
+          suite:
+            type: string
+            example: "Apt. 556"
+          city:
+            type: string
+            example: "Gwenborough"
+          zipcode:
+            type: string
+            example: "92998-3874"
+          geo:
+            type: object
+            properties:
+              lat:
+                type: string
+                example: "-37.3159"
+              lng:
+                type: string
+                example: "81.1496"
+      phone:
+        type: string
+        description: Phone number of the user
+        example: "1-770-736-8031 x56442"
+      website:
+        type: string
+        description: Website of the user
+        example: "hildegard.org"
+      company:
+        type: object
+        properties:
+          name:
+            type: string
+            example: "Romaguera-Crona"
+          catchPhrase:
+            type: string
+            example: "Multi-layered client-server neural-net"
+          bs:
+            type: string
+            example: "harness real-time e-markets"
+
+  Posts:
+    type: Post[]
+    description: Array of post objects
+
+  Users:
+    type: User[]
+    description: Array of user objects
+
+  Error:
+    type: object
+    properties:
+      error:
+        type: string
+        description: Error message
+      code:
+        type: integer
+        description: Error code
+
+/posts:
+  displayName: Posts Collection
+  description: Collection of blog posts
+  get:
+    displayName: Get All Posts
+    description: Retrieve a list of all posts
+    responses:
+      200:
+        body:
+          application/json:
+            type: Posts
+            example: |
+              [
+                {
+                  "userId": 1,
+                  "id": 1,
+                  "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+                  "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+                },
+                {
+                  "userId": 1,
+                  "id": 2,
+                  "title": "qui est esse",
+                  "body": "est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beatae ea dolores neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
+                },
+                {
+                  "userId": 1,
+                  "id": 3,
+                  "title": "ea molestias quasi exercitationem repellat qui ipsa sit aut",
+                  "body": "et iusto sed quo iure\nvoluptatem occaecati omnis eligendi aut ad\nvoluptatem doloribus vel accusantium quis pariatur\nmolestiae porro eius odio et labore et velit aut"
+                }
+              ]
+      500:
+        body:
+          application/json:
+            type: Error
+            example: |
+              {
+                "error": "Internal server error",
+                "code": 500
+              }
+
+  /{postId}:
+    displayName: Individual Post
+    description: Individual post resource
+    uriParameters:
+      postId:
+        type: integer
+        description: Unique identifier of the post
+        example: 1
+        minimum: 1
+        maximum: 100
+    get:
+      displayName: Get Post by ID
+      description: Retrieve a specific post by its ID
+      responses:
+        200:
+          body:
+            application/json:
+              type: Post
+              example: |
+                {
+                  "userId": 1,
+                  "id": 1,
+                  "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+                  "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+                }
+        404:
+          body:
+            application/json:
+              type: Error
+              example: |
+                {
+                  "error": "Post not found",
+                  "code": 404
+                }
+        500:
+          body:
+            application/json:
+              type: Error
+              example: |
+                {
+                  "error": "Internal server error",
+                  "code": 500
+                }
+
+/users:
+  displayName: Users Collection
+  description: Collection of users
+  get:
+    displayName: Get All Users
+    description: Retrieve a list of all users
+    responses:
+      200:
+        body:
+          application/json:
+            type: Users
+            example: |
+              [
+                {
+                  "id": 1,
+                  "name": "Leanne Graham",
+                  "username": "Bret",
+                  "email": "Sincere@april.biz",
+                  "address": {
+                    "street": "Kulas Light",
+                    "suite": "Apt. 556",
+                    "city": "Gwenborough",
+                    "zipcode": "92998-3874",
+                    "geo": {
+                      "lat": "-37.3159",
+                      "lng": "81.1496"
+                    }
+                  },
+                  "phone": "1-770-736-8031 x56442",
+                  "website": "hildegard.org",
+                  "company": {
+                    "name": "Romaguera-Crona",
+                    "catchPhrase": "Multi-layered client-server neural-net",
+                    "bs": "harness real-time e-markets"
+                  }
+                },
+                {
+                  "id": 2,
+                  "name": "Ervin Howell",
+                  "username": "Antonette",
+                  "email": "Shanna@melissa.tv",
+                  "address": {
+                    "street": "Victor Plains",
+                    "suite": "Suite 879",
+                    "city": "Wisokyburgh",
+                    "zipcode": "90566-7771",
+                    "geo": {
+                      "lat": "-43.9509",
+                      "lng": "-34.4618"
+                    }
+                  },
+                  "phone": "010-692-6593 x09125",
+                  "website": "anastasia.net",
+                  "company": {
+                    "name": "Deckow-Crist",
+                    "catchPhrase": "Proactive didactic contingency",
+                    "bs": "synergize scalable supply-chains"
+                  }
+                }
+              ]
+      500:
+        body:
+          application/json:
+            type: Error
+            example: |
+              {
+                "error": "Internal server error",
+                "code": 500
+              }
+
+  /{userId}:
+    displayName: Individual User
+    description: Individual user resource
+    uriParameters:
+      userId:
+        type: integer
+        description: Unique identifier of the user
+        example: 1
+        minimum: 1
+        maximum: 10
+    get:
+      displayName: Get User by ID
+      description: Retrieve a specific user by their ID
+      responses:
+        200:
+          body:
+            application/json:
+              type: User
+              example: |
+                {
+                  "id": 1,
+                  "name": "Leanne Graham",
+                  "username": "Bret",
+                  "email": "Sincere@april.biz",
+                  "address": {
+                    "street": "Kulas Light",
+                    "suite": "Apt. 556",
+                    "city": "Gwenborough",
+                    "zipcode": "92998-3874",
+                    "geo": {
+                      "lat": "-37.3159",
+                      "lng": "81.1496"
+                    }
+                  },
+                  "phone": "1-770-736-8031 x56442",
+                  "website": "hildegard.org",
+                  "company": {
+                    "name": "Romaguera-Crona",
+                    "catchPhrase": "Multi-layered client-server neural-net",
+                    "bs": "harness real-time e-markets"
+                  }
+                }
+        404:
+          body:
+            application/json:
+              type: Error
+              example: |
+                {
+                  "error": "User not found",
+                  "code": 404
+                }
+        500:
+          body:
+            application/json:
+              type: Error
+              example: |
+                {
+                  "error": "Internal server error",
+                  "code": 500
+                }

@@ -1,0 +1,11 @@
+{
+  "main": "demo-jsonplaceholder-api.raml",
+  "name": "demo-jsonplaceholder-api",
+  "classifier": "raml",
+  "organizationId": "572fe2f8-14c7-48e9-8ab3-2473e2fddccf",
+  "descriptorVersion": "1.0.0",
+  "groupId": "572fe2f8-14c7-48e9-8ab3-2473e2fddccf",
+  "assetId": "demo-jsonplaceholder-api",
+  "version": "1.0.0",
+  "tags": []
+}
